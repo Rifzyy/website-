@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0416" />
+
+  <title>Anniversary Neon Love — Gift</title>
+
+  <!-- Google Fonts (modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================= Ambient layers (particles/bokeh/sparkles) ======================= -->
+  <div class="bg-particles" aria-hidden="true"></div>
+  <div class="bg-bokeh" aria-hidden="true"></div>
+  <div class="bg-sparkles" aria-hidden="true"></div>
+  <div class="bg-rain" aria-hidden="true"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <!-- ======================= Custom Cursor ======================= -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor cursor-ring" aria-hidden="true"></div>
+
+  <!-- ======================= Loading Screen (Preloader) ======================= -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader__glass">
+      <div class="preloader__orb"></div>
+      <div class="preloader__text">
+        <span class="neon">LOADING</span>
+        <span class="preloader__sub">menyiapkan momen yang cinematic…</span>
+      </div>
+
+      <div class="preloader__bar" aria-hidden="true"><span></span></div>
+      <div class="preloader__hint">autoplay musik mungkin dibatasi browser — tombol play tersedia ✅</div>
+    </div>
+  </div>
+
+  <!-- ======================= App page ======================= -->
+  <div class="page" id="top">
+    <!-- ======================= NAVBAR ======================= -->
+    <header class="navbar" aria-label="Main navigation">
+      <div class="navbar__inner">
+        <a class="brand" href="#hero" aria-label="Home">
+          <i class="fa-solid fa-heart"></i>
+          <span>Neon Love</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#hero">Home</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#letter">Love Letter</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#countdown">Countdown</a>
+          <a href="#surprise" class="nav__surprise">Surprise</a>
+        </nav>
+
+        <div class="navbar__right">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Theme">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#hero">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#letter">Love Letter</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#surprise" class="nav__surprise">Surprise</a>
+      </div>
+    </header>
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero section" id="hero">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__cinema"></div>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="container hero__content reveal" data-reveal>
+        <div class="hero__tag">
+          <span class="chip">romantic • cinematic • neon</span>
+          <span class="chip chip--soft"><i class="fa-solid fa-wand-magic-sparkles"></i> premium UI 2026</span>
+        </div>
+
+        <h1 class="hero__title">
+          Happy Anniversary
+          <span class="hero__titleGlow">Forever & Always</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Untuk kamu — cinta yang gelap tapi hangat. <br />
+          kita tumbuh, kita pulih, dan kita tetap memilih satu sama lain.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary js-cta" data-open="surprise" type="button">
+            <i class="fa-solid fa-gift" aria-hidden="true"></i>
+            Buka Surprise
+            <span class="btn__ripple" aria-hidden="true"></span>
+          </button>
+
+          <a class="btn btn--ghost" href="#gallery">
+            <i class="fa-solid fa-images" aria-hidden="true"></i>
+            Lihat Gallery
+            <span class="btn__ripple" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="hero__meta">
+          <div class="meta-card">
+            <div class="meta-card__icon"><i class="fa-solid fa-compact-disc"></i></div>
+            <div>
+              <div class="meta-card__title">Music mood</div>
+              <div class="meta-card__sub">autoplay • tombol custom</div>
+            </div>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-card__icon"><i class="fa-solid fa-sparkles"></i></div>
+            <div>
+              <div class="meta-card__title">Neon effects</div>
+              <div class="meta-card__sub">glass • particles • glow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="scroll-down" aria-label="Scroll to next section" type="button" onclick="document.querySelector('#gallery').scrollIntoView({behavior:'smooth'})">
+        <span aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <!-- ======================= MUSIC PLAYER (Floating) ======================= -->
+    <section class="music" aria-label="Music player">
+      <div class="music__wrap" id="musicWrap">
+        <div class="music__floating" id="musicFloating">
+          <div class="music__art" aria-hidden="true"></div>
+
+          <div class="music__info">
+            <div class="music__title">Anniversary Neon Mix</div>
+            <div class="music__sub">cinematic romantic • autoplay</div>
+          </div>
+
+          <button class="music__btn" id="musicBtn" aria-label="Play or pause">
+            <i class="fa-solid fa-play" id="musicIcon" aria-hidden="true"></i>
+          </button>
+
+          <a class="music__skip" href="#countdown" aria-label="Jump to countdown">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Audio (opsional). Taruh file di assets/music/music.mp3 / music.ogg -->
+      <!-- Audio playlist (pilih banyak lagu) -->
+      <audio id="bgMusic" preload="metadata" loop>
+        <source src="assets/music/music1.mp3" type="audio/mpeg" />
+        <source src="assets/music/music1.ogg" type="audio/ogg" />
+      </audio>
+
+      <!-- Playlist pilihan (banyak lagu) -->
+      <div style="display:none" aria-hidden="true">
+        <template id="musicPlaylist">
+          <source data-src="assets/music/music1.mp3" data-type="audio/mpeg" />
+          <source data-src="assets/music/music1.ogg" data-type="audio/ogg" />
+        </template>
+      </div>
+
+    </section>
+
+    <!-- ======================= GALLERY (Masonry + Lightbox + Auto slideshow) ======================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <h2 class="section-title">Gallery — our cinematic moments</h2>
+          <p class="section-sub">Masonry seperti Pinterest + hover zoom + lightbox + slideshow otomatis.</p>
+        </div>
+
+        <div class="gallery-controls reveal" data-reveal>
+          <button class="seg" id="slideshowToggle" type="button" aria-label="Toggle slideshow">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            Slideshow: <span id="slideState">ON</span>
+          </button>
+          <button class="seg" id="shuffleBtn" type="button" aria-label="Shuffle gallery">
+            <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+            Shuffle
+          </button>
+        </div>
+
+        <div class="gallery--masonry" id="masonry" aria-label="Gallery grid">
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo1.jpg" alt="Moment 1" loading="lazy" />
+            <figcaption>
+              <span>Memory #1</span>
+              <button class="lightbox-btn" data-index="0" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo2.jpg" alt="Moment 2" loading="lazy" />
+            <figcaption>
+              <span>Memory #2</span>
+              <button class="lightbox-btn" data-index="1" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo3.jpg" alt="Moment 3" loading="lazy" />
+            <figcaption>
+              <span>Memory #3</span>
+              <button class="lightbox-btn" data-index="2" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo4.jpg" alt="Moment 4" loading="lazy" />
+            <figcaption>
+              <span>Memory #4</span>
+              <button class="lightbox-btn" data-index="3" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo5.jpg" alt="Moment 5" loading="lazy" />
+            <figcaption>
+              <span>Memory #5</span>
+              <button class="lightbox-btn" data-index="4" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo6.jpg" alt="Moment 6" loading="lazy" />
+            <figcaption>
+              <span>Memory #6</span>
+              <button class="lightbox-btn" data-index="5" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo7.jpg" alt="Moment 7" loading="lazy" />
+            <figcaption>
+              <span>Memory #7</span>
+              <button class="lightbox-btn" data-index="6" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo8.jpg" alt="Moment 8" loading="lazy" />
+            <figcaption>
+              <span>Memory #8</span>
+              <button class="lightbox-btn" data-index="7" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+
+          <figure class="masonry__item reveal" data-reveal>
+            <img src="assets/images/photo9.jpg" alt="Moment 9" loading="lazy" />
+            <figcaption>
+              <span>Memory #9</span>
+              <button class="lightbox-btn" data-index="8" type="button" aria-label="Open lightbox">Lihat</button>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+          <div class="lightbox__panel">
+            <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="lightbox__media">
+              <img id="lightboxImg" alt="Preview" />
+            </div>
+
+            <div class="lightbox__bar">
+              <button class="lightbox__nav" id="prevBtn" aria-label="Previous" type="button">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <div class="lightbox__counter" id="counter">1 / 9</div>
+              <button class="lightbox__nav" id="nextBtn" aria-label="Next" type="button">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="lightbox__caption" id="lightboxCaption">Moment</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= LOVE LETTER ======================= -->
+    <section class="section" id="letter">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <h2 class="section-title">Love Letter — buka pelan-pelan</h2>
+          <p class="section-sub">Efek buka surat + animasi typing romantis + glassmorphism.</p>
+        </div>
+
+        <div class="letter-wrap">
+          <div class="letter-card reveal" data-reveal>
+            <div class="letter-card__bg" aria-hidden="true"></div>
+
+            <div class="envelope" id="envelope">
+              <div class="envelope__shadow" aria-hidden="true"></div>
+              <div class="envelope__front" aria-hidden="true"></div>
+
+              <div class="envelope__paper">
+                <div class="paper__top" aria-hidden="true"></div>
+                <div class="paper__body">
+                  <div class="letter__meta">
+                    <span class="letter__to">To: Kamu</span>
+                    <span class="letter__from">From: Aku</span>
+                    <span class="letter__date">— selalu —</span>
+                  </div>
+
+                  <h3 class="letter__title">Untuk hari yang kita ulang tiap tahun…</h3>
+
+                  <div class="typing" aria-label="Typing text">
+                    <span id="typingText"></span>
+                    <span class="typing__cursor" aria-hidden="true">|</span>
+                  </div>
+
+                  <div class="letter__signature">
+                    <span class="sigGlow">I love you</span>
+                    <span class="sigSub">& keep choosing you</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="envelope__btn" id="openLetter" aria-label="Open love letter" type="button">
+                <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                Buka surat
+              </button>
+            </div>
+          </div>
+
+          <div class="letter-side reveal" data-reveal>
+            <div class="glass-panel">
+              <div class="glass-panel__title"><i class="fa-solid fa-heart" aria-hidden="true"></i> Catatan kecil</div>
+              <p class="glass-panel__text">Kamu bukan sekadar orang yang aku sayang — kamu adalah arah pulang.</p>
+
+              <div class="heart-actions">
+                <button class="heart-pulse" id="loveBtn" aria-label="Send love" type="button">
+                  <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                  <span>Send Love</span>
+                </button>
+
+                <div class="heart-streak" aria-label="Love click counter">
+                  <div class="heart-streak__num" id="loveCount">0</div>
+                  <div class="heart-streak__label">love clicks</div>
+                </div>
+              </div>
+
+              <div class="micro-hint">Klik love untuk memunculkan hati floating ✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TIMELINE ======================= -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <h2 class="section-title">Timeline — kisah kita</h2>
+          <p class="section-sub">First meet, first chat, first date, anniversary. Muncul saat scroll.</p>
+        </div>
+
+        <div class="timeline" id="timelineTrack">
+          <article class="tl-item reveal" data-reveal>
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-card glass-panel">
+              <div class="tl-card__title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> First Meet</div>
+              <p class="tl-card__text">Pandangan pertama yang bikin dunia terasa lebih tenang.</p>
+              <span class="tl-card__time">hari itu…</span>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-reveal>
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-card glass-panel">
+              <div class="tl-card__title"><i class="fa-solid fa-comment" aria-hidden="true"></i> First Chat</div>
+              <p class="tl-card__text">Obrolan yang ternyata tumbuh jadi rumah.</p>
+              <span class="tl-card__time">malam itu…</span>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-reveal>
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-card glass-panel">
+              <div class="tl-card__title"><i class="fa-solid fa-utensils" aria-hidden="true"></i> First Date</div>
+              <p class="tl-card__text">Ketawa kecil, sinar lampu, dan janji tanpa kata.</p>
+              <span class="tl-card__time">tanggal itu…</span>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-reveal>
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-card glass-panel">
+              <div class="tl-card__title"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i> Anniversary</div>
+              <p class="tl-card__text">Kita merayakan lagi — dan lagi — dan lagi.</p>
+              <span class="tl-card__time">sekarang…</span>
+            </div>
+          </article>
+
+          <div class="timeline__line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= COUNTDOWN TIMER ======================= -->
+    <section class="section" id="countdown">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <h2 class="section-title">Countdown — moment anniversary berikutnya</h2>
+          <p class="section-sub">Update realtime setiap detik. Neon style + glass card.</p>
+        </div>
+
+        <div class="countdown-grid reveal" data-reveal>
+          <div class="glass-stat">
+            <div class="glass-stat__label">Days</div>
+            <div class="glass-stat__value" id="cdDays">0</div>
+          </div>
+          <div class="glass-stat">
+            <div class="glass-stat__label">Hours</div>
+            <div class="glass-stat__value" id="cdHours">0</div>
+          </div>
+          <div class="glass-stat">
+            <div class="glass-stat__label">Minutes</div>
+            <div class="glass-stat__value" id="cdMinutes">0</div>
+          </div>
+          <div class="glass-stat">
+            <div class="glass-stat__label">Seconds</div>
+            <div class="glass-stat__value" id="cdSeconds">0</div>
+          </div>
+        </div>
+
+        <div class="countdown-note reveal" data-reveal>
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          Set tujuan countdown di <b>script.js</b> (variabel <b>ANNIVERSARY_DATE</b>). Ganti kapan saja.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SPECIAL SURPRISE BUTTON + MODAL + CONFETTI ======================= -->
+    <section class="section" id="surprise">
+      <div class="container">
+        <div class="section-head reveal" data-reveal>
+          <h2 class="section-title">Surprise</h2>
+          <p class="section-sub">Popup modal + surprise animation + confetti effect + efek buka hadiah.</p>
+        </div>
+
+        <div class="surprise-wrap reveal" data-reveal>
+          <button class="surprise-btn js-cta2" id="surpriseBtn" type="button">
+            <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>
+            Klik untuk membuka hadiah
+            <span class="surprise-btn__shine" aria-hidden="true"></span>
+          </button>
+
+          <div class="surprise-card" aria-hidden="true">
+            <div class="box3d">
+              <div class="box3d__face box3d__front"></div>
+              <div class="box3d__face box3d__back"></div>
+              <div class="box3d__face box3d__left"></div>
+              <div class="box3d__face box3d__right"></div>
+              <div class="box3d__face box3d__top"></div>
+              <div class="box3d__face box3d__bottom"></div>
+            </div>
+            <div class="box3d__glow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Modal ======================= -->
+    <div class="modal" id="surpriseModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal__backdrop" data-close="modal" aria-hidden="true"></div>
+      <div class="modal__panel" role="document">
+        <button class="modal__close" id="modalClose" aria-label="Close modal" type="button">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <div class="modal__hero">
+          <div class="modal__gift" aria-hidden="true">
+            <div class="gift-lid"></div>
+            <div class="gift-base"></div>
+            <div class="gift-ribbon"></div>
+            <div class="gift-ribbon gift-ribbon--v"></div>
+          </div>
+
+          <div class="modal__title">
+            <span class="neon">I LOVE YOU</span>
+            <div class="modal__sub">Untuk kamu — selamanya.</div>
+          </div>
+
+          <div class="modal__actions">
+            <button class="btn btn--primary" id="modalOk" type="button">
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
+              Terima kasih sayang
+            </button>
+            <button class="btn btn--ghost" data-close="modal" type="button">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              Tutup
+            </button>
+          </div>
+        </div>
+
+        <div class="confetti" aria-hidden="true" id="confetti"></div>
+      </div>
+    </div>
+
+    <!-- Floating visual hearts container -->
+    <div class="floating-visuals" id="floatingVisuals" aria-hidden="true"></div>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="footer section" aria-label="Footer">
+      <div class="container footer__grid">
+        <div class="footer__left reveal" data-reveal>
+          <div class="footer__brand"><i class="fa-solid fa-heart" aria-hidden="true"></i> Neon Love</div>
+          <p class="footer__text">Dark purple neon • glassmorphism • cinematic romance.</p>
+          <div class="footer__copy">© <span id="year"></span> — dibuat sebagai gift anniversary.</div>
+        </div>
+
+        <div class="footer__right reveal" data-reveal>
+          <div class="footer__title">Social</div>
+          <div class="social" aria-label="Social links">
+            <a href="#" class="social__btn" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" class="social__btn" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+            <a href="#" class="social__btn" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="#" class="social__btn" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          </div>
+          <div class="footer__tiny">Biar lebih mirip: ganti foto di <code>assets/images</code> + musik di <code>assets/music</code>.</div>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top" type="button">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
